@@ -9,6 +9,9 @@ in a quick-entry panel, tick off a mobility checklist, add notes, and browse the
 - **Config-driven.** Chips, panels and the mobility checklist are plain lists in `config/`;
   adding one is a one-line change.
 
+<img width="1169" height="967" alt="image" src="https://github.com/user-attachments/assets/c9cc3df3-0bb3-4dc0-916c-52f7f105ef3d" />
+
+
 ## Quick start
 
 ```bash
