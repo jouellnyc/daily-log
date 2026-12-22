@@ -31,7 +31,7 @@ before starting. Your real data file is git-ignored.
 One line per day, always in this order, separated by `|`:
 
 ```
-Tue 12/15   PPcrz, steps:4k | 3x12 lpd, Sand Bag 8@50 bench press | 10-Minute Asian Squat | felt strong, hips tight
+Tue 12/15   Sandbag, steps:4k | 3x12 lpd, Sand Bag 8@50 bench press | 10-Minute Asian Squat | felt strong, hips tight
             └ chips ┘         └ workout items (white) ┘            └ mobility (white) ┘     └ notes (green) ┘
 ```
 
