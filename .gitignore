@@ -1,0 +1,12 @@
+# Your data never belongs in git
+*-data.json
+*.bak-*
+apps.local.json
+
+# Tooling
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/

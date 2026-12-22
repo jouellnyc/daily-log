@@ -1,0 +1,3 @@
+{
+  "/daily-log/": { "dir": "daily-log", "data": "daily-log-data.json", "api": "entries" }
+}

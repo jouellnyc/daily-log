@@ -1,0 +1,189 @@
+/* Workout panel: chips, pending list, quick-log panel, steppers, notes box. */
+
+.wl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.wl-chip {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.wl-chip:hover { border-color: var(--rust-dim); color: var(--ink); }
+.wl-chip.active { background: var(--rust-dim); color: #fff; border-color: var(--rust); }
+.wl-chip.has-pending { border-color: var(--teal); color: var(--teal); }
+
+.wl-pending-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -2px 0 10px 0;
+}
+.wl-pending-pill {
+  background: var(--panel-2);
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.wl-pending-pill:hover { background: #22303a; }
+
+.wl-qlpanel {
+  background: var(--panel-2);
+  border: 1px solid var(--teal);
+  border-radius: 7px;
+  padding: 12px;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+}
+.wl-ql-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.wl-ql-title { font-size: 12px; color: var(--ink); font-weight: 600; }
+.wl-ql-close {
+  background: none; border: none; color: var(--ink-dim);
+  cursor: pointer; font-size: 14px;
+}
+.wl-ql-close:hover { color: var(--ink); }
+.wl-ql-last {
+  font-size: 11px;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+}
+.wl-ql-last button {
+  background: none;
+  border: none;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  margin-left: 4px;
+}
+.wl-ql-steppers { display: flex; gap: 18px; margin-bottom: 10px; }
+.wl-ql-field { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.wl-ql-field label { font-size: 10px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+.wl-stepper { display: flex; align-items: center; gap: 0; }
+.wl-stepper button {
+  width: 28px; height: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1;
+}
+.wl-stepper button:first-child { border-radius: 5px 0 0 5px; }
+.wl-stepper button:last-child { border-radius: 0 5px 5px 0; }
+.wl-stepper button:hover { background: var(--rust-dim); border-color: var(--rust); color: #fff; }
+.wl-stepper .wl-stepper-val {
+  width: 46px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+input.wl-stepper-val {
+  font-family: var(--mono);
+  background: var(--panel);
+  border-left: none;
+  border-right: none;
+  padding: 0 2px;
+  -moz-appearance: textfield;
+}
+input.wl-stepper-val:focus { outline: 1px solid var(--teal); }
+input.wl-stepper-val::-webkit-outer-spin-button,
+input.wl-stepper-val::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.wl-ql-sets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; min-height: 24px; }
+.wl-ql-set-chip {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11.5px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.wl-ql-set-chip:hover { border-color: var(--rust); color: var(--rust); }
+.wl-ql-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.wl-ql-steppers { flex-wrap: wrap; }
+.wl-ql-x {
+  background: none;
+  border: 0;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  font: inherit;
+  line-height: inherit;
+  padding: 0 2px 0 6px;
+  margin: 0;
+  vertical-align: baseline;
+}
+.wl-ql-x:hover { opacity: 1; }
+.wl-ql-hint { font-size: 11px; opacity: 0.7; margin: 2px 0 10px; }
+.wl-ql-select {
+  width: 100%;
+  height: 30px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 0 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.wl-ql-select:focus { outline: 1px solid var(--teal); }
+.wl-ql-modes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.wl-ql-field.wl-ql-full { align-items: stretch; margin-bottom: 8px; }
+.wl-ql-text {
+  width: 100%;
+  height: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 0 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.wl-ql-text:focus { outline: 1px solid var(--teal); }
+.wl-ql-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.wl-ql-preset.active { border-color: var(--teal); color: var(--teal); }
+
+.wl-notes, .mt-notes {
+  width: 100%;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 9px;
+  font-family: var(--mono);
+  font-size: 13px;
+  min-height: 54px;
+  resize: vertical;
+  margin-bottom: 4px;
+}
+.wl-notes:focus, .mt-notes:focus { outline: 1px solid var(--rust); }

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Log</title>
+<meta name="theme-color" content="#14161a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Log">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/workout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/history.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/mobility.css">
+</head>
+<body>
+
+<div id="wl-page">
+  <div class="wl-legend">
+    <h2>Legend</h2>
+    <dl id="wl-legend-list"></dl>
+  </div>
+  <div id="wl-root">
+  <div class="wl-head">
+    <h1>daily_log</h1>
+    <div class="wl-streak" id="wl-streak"></div>
+  </div>
+  <div class="wl-mode" id="wl-mode" style="display:none;"></div>
+
+  <div class="wl-panel">
+    <div class="wl-row">
+      <label>date</label>
+      <button type="button" class="wl-btn wl-date-btn" id="wl-date-btn"></button>
+    </div>
+    <div class="wl-cal" id="wl-cal" style="display:none;"></div>
+    <div class="wl-wm-selected" id="wl-wm-selected" style="display:none;"></div>
+
+    <div class="wl-subhead first">Workout</div>
+    <div class="wl-chips" id="wl-chips"></div>
+    <div class="wl-qlpanel" id="wl-qlpanel" style="display:none;"></div>
+    <div class="wl-pending-list" id="wl-pending-list"></div>
+    <textarea class="wl-notes" id="wl-notes" placeholder="notes ... (green in the log)"></textarea>
+
+    <div class="wl-subhead">Mobility</div>
+    <div class="mt-checklist" id="mt-checklist"></div>
+    <div class="mt-notes-label">notes</div>
+    <textarea class="mt-notes" id="mt-notes" placeholder="how did it feel, tight spots, anything to remember..."></textarea>
+
+    <div class="wl-actions">
+      <button class="wl-btn" id="wl-clear">clear</button>
+      <button class="wl-btn primary" id="wl-save">log it</button>
+    </div>
+  </div>
+
+  <div class="wl-log-head">
+    <h2>history</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+      <button class="wl-btn active" id="wl-30days">last 30 days</button>
+      <button class="wl-btn" id="wl-show-all">show all history</button>
+      <button class="wl-btn" id="wl-sort-toggle">newest first</button>
+      <button class="wl-btn" id="wl-export">copy as text</button>
+      <button class="wl-btn" id="wl-export-all">export all (json)</button>
+      <button class="wl-btn" id="wl-import-all">import all (json)</button>
+      <button class="wl-btn" id="wl-clear-all">delete all</button>
+      <input type="file" id="wl-import-all-file" accept="application/json" style="display:none;">
+    </div>
+  </div>
+  <div id="wl-list"></div>
+  <div class="wl-log-stats" id="wl-log-stats"></div>
+  </div>
+</div>
+
+<div class="wl-toast" id="wl-toast"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

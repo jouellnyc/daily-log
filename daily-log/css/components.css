@@ -1,0 +1,47 @@
+/* Shared components: buttons and the toast. */
+
+.wl-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.wl-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+.wl-btn.primary { background: var(--rust); color: #fff; border-color: var(--rust); font-weight: 600; }
+.wl-btn.primary:hover { background: #d9824a; }
+.wl-btn:hover { color: var(--ink); }
+.wl-btn.active { background: var(--panel); color: var(--teal); border-color: var(--teal); }
+
+.wl-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel-2);
+  border: 1px solid var(--rust);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.wl-toast.show { opacity: 1; }
+
+.wl-mode {
+  margin: -8px 0 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--rust-dim);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--rust);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.4;
+}

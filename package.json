@@ -1,0 +1,18 @@
+{
+  "name": "daily-log",
+  "version": "1.0.0",
+  "description": "A tiny self-hosted daily workout and mobility log: vanilla JS front end, standard-library Python server, JSON file storage.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/js/*.test.mjs\" && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "test:js": "node --test \"tests/js/*.test.mjs\"",
+    "build:sw": "python3 tools/update_sw.py",
+    "test:py": "python3 -m unittest discover -s tests -p 'test_*.py'"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.0"
+  },
+  "license": "MIT"
+}

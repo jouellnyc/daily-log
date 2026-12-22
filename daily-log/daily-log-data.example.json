@@ -1,0 +1,120 @@
+[
+  {
+    "id": "e_1000000000001_demo1",
+    "date": "2026-12-01",
+    "createdAt": "2026-12-01T13:05:00.000Z",
+    "tags": [
+      "PPcrz",
+      "steps:4k"
+    ],
+    "workoutItems": [
+      "3x12 lpd, rr 8@30/8@40/8@40"
+    ],
+    "noteItems": [
+      "felt strong"
+    ],
+    "exercises": [
+      {
+        "tag": "CG: lpd",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 0
+          },
+          {
+            "reps": 12,
+            "weight": 0
+          },
+          {
+            "reps": 12,
+            "weight": 0
+          }
+        ]
+      },
+      {
+        "tag": "CG: rr",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 30
+          },
+          {
+            "reps": 8,
+            "weight": 40
+          },
+          {
+            "reps": 8,
+            "weight": 40
+          }
+        ]
+      }
+    ],
+    "mobility": {
+      "asian_squat": true,
+      "ring_hangs": true
+    },
+    "mobilityNoteItems": [
+      "hips tight on the left"
+    ]
+  },
+  {
+    "id": "e_1000000000002_demo2",
+    "date": "2026-12-02",
+    "createdAt": "2026-12-02T14:20:00.000Z",
+    "tags": [
+      "Cardio"
+    ],
+    "workoutItems": [
+      "Sand Bag 6x30s press to lap to stand up and carry carry 12min@50 (living room and back) rest: 30-60 sec"
+    ],
+    "noteItems": [],
+    "exercises": [
+      {
+        "tag": "Sand Bag",
+        "sets": [
+          {
+            "kind": "lift",
+            "mode": "press to lap to stand up and carry",
+            "reps": 6,
+            "secs": 30,
+            "weight": 50,
+            "dist": "living room and back",
+            "carryMin": 12,
+            "rest": "30-60 sec"
+          }
+        ]
+      }
+    ],
+    "mobility": {
+      "ss_animal_movements": true
+    },
+    "mobilityNoteItems": []
+  },
+  {
+    "id": "e_1000000000003_demo3",
+    "date": "2026-12-03",
+    "createdAt": "2026-12-03T12:00:00.000Z",
+    "tags": [],
+    "workoutItems": [
+      "Sand Bag 8@50 bench press"
+    ],
+    "noteItems": [
+      "rest day otherwise"
+    ],
+    "exercises": [
+      {
+        "tag": "Sand Bag",
+        "sets": [
+          {
+            "kind": "lift",
+            "mode": "bench press",
+            "reps": 8,
+            "weight": 50
+          }
+        ]
+      }
+    ],
+    "mobility": {},
+    "mobilityNoteItems": []
+  }
+]

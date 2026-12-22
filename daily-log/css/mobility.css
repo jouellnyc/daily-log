@@ -1,0 +1,45 @@
+/* Mobility checklist. */
+
+.mt-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.mt-check-item {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 11px 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.mt-check-item:hover { border-color: var(--rust); }
+.mt-check-item.done {
+  border-color: var(--teal);
+  background: #1e2b29;
+}
+.mt-check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.mt-check-item .mt-check-label {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.mt-check-item.done .mt-check-label { color: var(--teal); }
+.mt-notes-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+}

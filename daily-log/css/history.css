@@ -1,0 +1,102 @@
+/* History list: header, entry rows, note chips, Wildman badge. */
+
+.wl-log-stats {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  margin-top: 10px;
+}
+
+.wl-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.wl-log-head h2 {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+  margin: 0;
+}
+
+.wl-entry {
+  display: flex;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.wl-entry:last-child { border-bottom: none; }
+.wl-entry .wl-date {
+  color: var(--teal);
+  flex-shrink: 0;
+  width: 78px;
+  cursor: pointer;
+}
+.wl-entry .wl-date:hover { text-decoration: underline; }
+.wl-entry .wl-body { flex: 1; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.wl-entry .wl-body .wl-mobility-part { color: var(--ink); }
+.wl-entry .wl-body .wl-sep { color: var(--ink-dim); }
+.wl-entry .wl-body .wl-notetext { color: var(--green); }
+.wl-entry .wl-body .wl-notetext .wl-note-del { color: var(--ink-dim); }
+.wl-note-chip {
+  display: inline;
+}
+.wl-note-chip:not(:last-child)::after {
+  content: ', ';
+  color: var(--ink-dim);
+}
+.wl-note-del,
+.wl-mt-del {
+  background: none;
+  border: none;
+  color: var(--ink-dim);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0 0 0 3px;
+  opacity: 0.55;
+  vertical-align: baseline;
+}
+.wl-note-del:hover,
+.wl-mt-del:hover { color: var(--rust); opacity: 1; }
+.wl-wm-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--rust);
+  border: 1px solid var(--rust-dim);
+  border-radius: 4px;
+  padding: 0 6px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.wl-wm-selected { margin: 8px 0 0 0; }
+.wl-entry .wl-time {
+  color: var(--ink-dim);
+  font-size: 11px;
+  flex-shrink: 0;
+  align-self: center;
+}
+.wl-entry .wl-del {
+  background: none;
+  border: none;
+  color: var(--ink-dim);
+  cursor: pointer;
+  font-size: 13px;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+.wl-entry .wl-del:hover { opacity: 1; color: var(--rust); }
+
+.wl-empty {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-dim);
+  padding: 10px 0;
+}
