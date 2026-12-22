@@ -131,7 +131,7 @@ Changing `server.py` or `apps.json` does: `sudo systemctl restart daily-log`.
 
 ## Optional: Wildman link
 
-If you also run the Wildman tracker, days it has checked off appear as badges in the history. It is read-only.
+If you also run the <A HREF="https://github.com/jouellnyc/wildman_tracker">Wildman tracker</A>, days it has checked off appear as badges in the history. It is read-only.
 Set `WILDMAN_ENDPOINT` to `null` in `config/app.js` to turn it off; if the endpoint doesn't exist the app simply
 shows no badges.
 
