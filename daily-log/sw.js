@@ -8,7 +8,7 @@
  */
 
 // BEGIN GENERATED
-const VERSION = '407a2e8ef1';
+const VERSION = '97cc0848d1';
 const FILES = [
   './',
   'css/calendar.css',
@@ -40,6 +40,7 @@ const FILES = [
   'js/log-day.js',
   'js/main.js',
   'js/mobility/checklist.js',
+  'js/model/date-range.js',
   'js/model/entry.js',
   'js/pwa.js',
   'js/workout/catalog.js',

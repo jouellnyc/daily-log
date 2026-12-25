@@ -70,6 +70,18 @@
       <input type="file" id="wl-import-all-file" accept="application/json" style="display:none;">
     </div>
   </div>
+  <div class="wl-range" id="wl-range">
+    <span class="wl-range-label">export range</span>
+    <input type="date" id="wl-range-from" aria-label="export from date">
+    <span class="wl-range-arrow">&rarr;</span>
+    <input type="date" id="wl-range-to" aria-label="export to date">
+    <button class="wl-btn" data-range="7">7d</button>
+    <button class="wl-btn" data-range="30">30d</button>
+    <button class="wl-btn" data-range="90">90d</button>
+    <button class="wl-btn" data-range="month">this month</button>
+    <button class="wl-btn" data-range="clear">clear</button>
+    <span class="wl-range-count" id="wl-range-count"></span>
+  </div>
   <div id="wl-list"></div>
   <div class="wl-log-stats" id="wl-log-stats"></div>
   </div>

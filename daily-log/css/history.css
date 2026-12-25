@@ -100,3 +100,27 @@
   color: var(--ink-dim);
   padding: 10px 0;
 }
+
+/* export range: two date inputs and presets, between the toolbar and the list */
+.wl-range {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+.wl-range input[type="date"] {
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color-scheme: dark;
+}
+.wl-range input[type="date"]:focus { outline: none; border-color: var(--rust); }
+.wl-range-count { margin-left: auto; color: var(--ink-dim); }

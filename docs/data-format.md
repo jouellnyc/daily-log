@@ -49,3 +49,9 @@ The shape of a set decides how it prints (see `js/workout/formatting.js`):
 
 Entries from earlier versions may have a flat `notes` / `mobilityNotes` string instead of the `*Items` lists and no
 `workoutItems`. The app still reads them (as one chip each); `tools/migrate_legacy.py` upgrades a whole file.
+
+## Exports
+
+`export (json)` writes a list in exactly this format, either every entry or only those whose `date` falls inside the
+chosen **export range** (inclusive; an empty end is open). Import accepts any such file, so a range export can be
+merged into another copy of the log.

@@ -100,7 +100,8 @@ Feature modules never call each other's render functions. They announce what cha
 ## Your data
 
 Entries are stored as a JSON list in `daily-log/daily-log-data.json`; the format is described in
-[docs/data-format.md](docs/data-format.md). Back it up by copying the file, or use **export all (json)** in the page.
+[docs/data-format.md](docs/data-format.md). Back it up by copying the file, or use **export all (json)** in the page. Set the **export range** dates
+(or tap 7d / 30d / 90d / this month) to export, or copy as text, only those days.
 
 Upgrading from an older version that stored notes as one flat string:
 

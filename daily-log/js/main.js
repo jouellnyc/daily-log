@@ -17,7 +17,7 @@ import { EVENTS, on } from './core/events.js';
 import { state } from './core/state.js';
 import { initCalendar, updateDateBtnLabel } from './history/calendar.js';
 import { initHistoryControls } from './history/controls.js';
-import { initDataTools } from './history/data-tools.js';
+import { initDataTools, refreshRangeSummary } from './history/data-tools.js';
 import { renderList } from './history/list.js';
 import { loadWildman, renderWildmanForSelected } from './integrations/wildman.js';
 import { initLogDay } from './log-day.js';
@@ -28,6 +28,7 @@ import { renderLegend } from './workout/legend.js';
 
 // ---- what redraws when ----
 on(EVENTS.ENTRIES_CHANGED, renderList);
+on(EVENTS.ENTRIES_CHANGED, refreshRangeSummary);
 on(EVENTS.MOBILITY_REFRESH, () => renderMobilityForDate(state.selectedDate));
 on(EVENTS.DRAFT_CHANGED, renderChips);
 on(EVENTS.STORAGE_MODE_CHANGED, renderModeBanner);

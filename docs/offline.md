@@ -27,6 +27,8 @@ Any HTTPS static host works the same way (Netlify, Cloudflare Pages, your own se
 
 The phone's copy and the home server's copy are separate; you move days between them with the export / import
 buttons at the bottom of the page. Import skips days that look identical to ones already there.
+To move only part of the log, set the **export range** dates first: the export button then says
+**export range (json)** and sends just those days.
 
 **Before the trip:** at home, open the server page -> **export all (json)** -> send the file to the phone.
 On the phone's installed app -> **import all (json)** and pick it. Now "last time" values and history are there.

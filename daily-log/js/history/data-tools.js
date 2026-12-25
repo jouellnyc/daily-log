@@ -1,4 +1,4 @@
-/** Copy-as-text, JSON export / import and delete-all. */
+/** Copy-as-text and JSON export (both optionally limited to a date range), import and delete-all. */
 import { $ } from '../core/dom.js';
 import { persist } from '../core/api.js';
 import { emit, EVENTS } from '../core/events.js';
@@ -6,10 +6,37 @@ import { state } from '../core/state.js';
 import { toast } from '../core/toast.js';
 import { todayISO, uid } from '../core/utils.js';
 import { emptyMobility } from '../mobility/checklist.js';
+import { entriesInRange, exportFileName, isReversed, presetRange, rangeLabel } from '../model/date-range.js';
 import { formatTags, getNoteItems, getWorkoutItems } from '../model/entry.js';
 
+/** Both date inputs; empty means "no limit". */
+function readRange() {
+  return { from: $('wl-range-from').value, to: $('wl-range-to').value };
+}
+
+/** The entries to export: those inside the chosen range (all of them if none is set). Null = bad range. */
+function entriesToExport() {
+  const { from, to } = readRange();
+  if (isReversed(from, to)) { toast('start date is after end date'); return null; }
+  return entriesInRange(state.entries, from, to);
+}
+
+/** Keeps the export buttons and the "N entries" note in step with the range and the data. */
+export function refreshRangeSummary() {
+  const { from, to } = readRange();
+  const limited = !!(from || to);
+  $('wl-export').textContent = limited ? 'copy range as text' : 'copy as text';
+  $('wl-export-all').textContent = limited ? 'export range (json)' : 'export all (json)';
+  $('wl-range-count').textContent = isReversed(from, to)
+    ? 'start is after end'
+    : limited ? `${entriesInRange(state.entries, from, to).length} of ${state.entries.length} entries in range` : '';
+}
+
 function exportText() {
-  const sorted = [...state.entries].sort((a, b) => (a.date < b.date ? -1 : 1));
+  const rows = entriesToExport();
+  if (!rows) return;
+  if (!rows.length) { toast('no entries in that range'); return; }
+  const sorted = [...rows].sort((a, b) => (a.date < b.date ? -1 : 1));
   const lines = sorted.map(e => {
     const parts = [
       e.tags && e.tags.length ? formatTags(e.tags) : '',
@@ -23,17 +50,21 @@ function exportText() {
 }
 
 function exportJson() {
-  if (!state.entries.length) { toast('nothing to export'); return; }
-  const blob = new Blob([JSON.stringify(state.entries, null, 2)], { type: 'application/json' });
+  const rows = entriesToExport();
+  if (!rows) return;
+  if (!rows.length) { toast(state.entries.length ? 'no entries in that range' : 'nothing to export'); return; }
+  const { from, to } = readRange();
+  const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `daily-log-export-${todayISO()}.json`;
+  a.download = exportFileName(from, to, todayISO());
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
-  toast(`exported ${state.entries.length} entries`);
+  const label = rangeLabel(from, to);
+  toast(`exported ${rows.length} entries${label ? ` (${label})` : ''}`);
 }
 
 const dedupeKey = (date, notes, tags) => date + '||' + notes.join(',') + '||' + (tags || []).join(',');
@@ -97,6 +128,16 @@ async function clearAll() {
 }
 
 export function initDataTools() {
+  $('wl-range-from').addEventListener('input', refreshRangeSummary);
+  $('wl-range-to').addEventListener('input', refreshRangeSummary);
+  document.querySelectorAll('#wl-range [data-range]').forEach(btn => {
+    btn.onclick = () => {
+      const { from, to } = presetRange(btn.dataset.range, todayISO());
+      $('wl-range-from').value = from;
+      $('wl-range-to').value = to;
+      refreshRangeSummary();
+    };
+  });
   $('wl-export').onclick = exportText;
   $('wl-export-all').onclick = exportJson;
   $('wl-import-all').onclick = () => $('wl-import-all-file').click();
